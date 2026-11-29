@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "network-ops-auditor-mcp",
+  "title": "Network Ops Auditor MCP",
+  "description": "Deterministic RouterOS security checks, IPv4 subnet planning, and self-hosting ROI calculations for network operators.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

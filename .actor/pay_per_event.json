@@ -1,0 +1,17 @@
+{
+  "mikrotik-audit": {
+    "eventTitle": "RouterOS configuration audit",
+    "eventDescription": "One successfully returned RouterOS configuration audit.",
+    "eventPriceUsd": 0.05
+  },
+  "subnet-plan": {
+    "eventTitle": "IPv4 subnet plan check",
+    "eventDescription": "One successfully returned IPv4 subnet plan check.",
+    "eventPriceUsd": 0.03
+  },
+  "roi-estimate": {
+    "eventTitle": "Self-hosting ROI estimate",
+    "eventDescription": "One successfully returned SaaS versus self-hosted ROI estimate.",
+    "eventPriceUsd": 0.03
+  }
+}
