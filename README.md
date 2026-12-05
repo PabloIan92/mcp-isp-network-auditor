@@ -60,3 +60,10 @@ Example arguments:
 3. Set a sensible per-run spending limit and test all tools through the Standby URL with an Apify token. Apify authenticates the public Standby URL; the container HTTP server relies on that proxy and should not be exposed directly to the public internet.
 
 The Docker image installs locked production dependencies and runs as an unprivileged user. The service is stateless, so multiple Standby instances can serve calls independently.
+
+
+## Glama MCP Server Listing
+
+[![PabloIan92/mcp-isp-network-auditor MCP server](https://glama.ai/mcp/servers/PabloIan92/mcp-isp-network-auditor/badges/score.svg)](https://glama.ai/mcp/servers/PabloIan92/mcp-isp-network-auditor)
+
+Browse the server's tools, check its quality score, and test it online using [MCP Inspector](https://glama.ai/mcp/inspector) on the [Glama MCP server listing](https://glama.ai/mcp/servers/PabloIan92/mcp-isp-network-auditor).

@@ -1,0 +1,25 @@
+name: mcp-isp-network-auditor
+description: Deterministic RouterOS security checks, IPv4 subnet planning, and self-hosting ROI calculations for network operators via MCP over Streamable HTTP.
+version: 1.0.0
+repository: https://github.com/PabloIan92/mcp-isp-network-auditor
+author: PabloIan92
+license: MIT
+keywords:
+  - mcp
+  - routeros
+  - mikrotik
+  - networking
+  - ipv4
+  - subnet
+  - audit
+  - apify
+  - standby
+server:
+  type: stdio
+  command: npx
+  args:
+    - -y
+    - mcp-isp-network-auditor@latest
+  env:
+    APIFY_API_TOKEN: ${{APIFY_API_TOKEN}}
+  timeout: 30000
