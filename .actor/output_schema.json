@@ -1,0 +1,7 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Network Ops Auditor MCP Output",
+  "description": "This Actor operates in Standby mode as an HTTP MCP server at /mcp and returns structured JSON results directly to MCP clients.",
+  "type": "object",
+  "properties": {}
+}

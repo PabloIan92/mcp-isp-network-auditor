@@ -8,6 +8,8 @@
   "usesStandbyMode": true,
   "webServerMcpPath": "/mcp",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "webServerSchema": "./openapi.json",
   "dockerfile": "../Dockerfile",
   "readme": "../README.md"
 }

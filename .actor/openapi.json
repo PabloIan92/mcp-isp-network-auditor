@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Network Ops Auditor MCP",
+    "version": "1.0.0",
+    "description": "Deterministic RouterOS security checks, IPv4 subnet planning, and self-hosting ROI calculations over Streamable HTTP."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check endpoint",
+        "responses": {
+          "200": {
+            "description": "Service is healthy"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP MCP endpoint",
+        "description": "Exposes audit_mikrotik_config, check_isp_subnet_plan, and estimate_saas_vs_selfhost_roi tools.",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC response"
+          }
+        }
+      }
+    }
+  }
+}
