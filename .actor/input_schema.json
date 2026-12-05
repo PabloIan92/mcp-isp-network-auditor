@@ -1,0 +1,18 @@
+{
+  "title": "Network Ops Auditor MCP Input",
+  "description": "This Actor runs in Standby mode as an HTTP MCP server at /mcp. Connect an MCP client to the Standby URL with your Apify API token to invoke audit_mikrotik_config, check_isp_subnet_plan, and estimate_saas_vs_selfhost_roi.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Server mode",
+      "type": "string",
+      "description": "Keep 'standby' to expose the Streamable HTTP MCP server at /mcp.",
+      "editor": "select",
+      "default": "standby",
+      "enum": ["standby"],
+      "enumTitles": ["Standby MCP Server (/mcp)"]
+    }
+  },
+  "required": []
+}
