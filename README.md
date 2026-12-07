@@ -1,5 +1,8 @@
 # Network Ops Auditor MCP
 
+[![Apify Actor](https://img.shields.io/badge/Apify-Standby%20MCP%20Actor-08AEE9?logo=apify)](https://apify.com/pabloian92/mcp-isp-network-auditor)
+[![Glama MCP Server](https://glama.ai/mcp/servers/PabloIan92/mcp-isp-network-auditor/badges/score.svg)](https://glama.ai/mcp/servers/PabloIan92/mcp-isp-network-auditor)
+
 An Apify Standby MCP server for ISPs, WISPs, and DevOps teams. It serves three deterministic tools over Streamable HTTP at `/mcp`. It reads only the data supplied in each call and makes no network changes.
 
 ## Tools
@@ -32,7 +35,7 @@ Example MCP client configuration after deployment:
 {
   "mcpServers": {
     "network-ops-auditor": {
-      "url": "https://YOUR-STANDBY-URL.apify.actor/mcp",
+      "url": "https://pabloian92--mcp-isp-network-auditor.apify.actor/mcp",
       "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
     }
   }

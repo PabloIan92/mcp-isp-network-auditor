@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pabloian92/mcp-isp-network-auditor",
+  "title": "Network Ops Auditor MCP",
+  "description": "Deterministic RouterOS security checks, IPv4/CIDR subnet planning, and self-hosting ROI calculations via Streamable HTTP MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/pabloian92/mcp-isp-network-auditor",
+  "repository": {
+    "url": "https://github.com/PabloIan92/mcp-isp-network-auditor",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pabloian92--mcp-isp-network-auditor.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> for Apify Standby authentication",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
