@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apify MCP ISP Network Auditor - Automated network infrastructure auditing for Internet Service Providers. Real-time topology discovery, capacity analysis, and compliance reporting.">
+    <title>Apify MCP ISP Network Auditor | Infrastructure Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss@3.4.1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans antialiased bg-dark-50 text-dark-900">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-dark-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                    </svg>
+                    <span class="font-mono text-xl font-bold text-dark-900">MCP Auditor</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-sm font-medium text-dark-600 hover:text-primary-600 transition-colors">Features</a>
+                    <a href="#demo" class="text-sm font-medium text-dark-600 hover:text-primary-600 transition-colors">Live Demo</a>
+                    <a href="#pricing" class="text-sm font-medium text-dark-600 hover:text-primary-600 transition-colors">Pricing</a>
+                    <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors">Try on Apify</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-6 border border-primary-100">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+                </span>
+                Live on Apify Store — $0.05 per event
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-dark-900 mb-6">
+                Programmatic Network Audits
+                <br>
+                <span class="text-primary-600">for ISPs & Cloud Networks</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-dark-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Stop running manual Looking Glass queries. Automate BGP health, latency, DNS, traceroute, and peering audits as CI/CD steps. 
+                <strong class="text-dark-900">MCP-compatible</strong> — runs in your existing AI agent workflow.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3 text-base font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors shadow-lg shadow-primary-600/25">
+                    Start Free Audit →
+                </a>
+                <a href="#demo" class="w-full sm:w-auto px-8 py-3 text-base font-medium text-dark-700 bg-white border border-dark-300 rounded-lg hover:bg-dark-50 transition-colors">
+                    View Live Output
+                </a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-dark-500">
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-5 h-5 text-primary-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    MCP Protocol Compatible
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-5 h-5 text-primary-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Zero Infrastructure
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-5 h-5 text-primary-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    $0.05 / Audit Event
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Indicators -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 border-y border-dark-200 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap items-center justify-center gap-10 opacity-60">
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span class="font-medium text-dark-700">Apify Verified</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span class="font-medium text-dark-700">MCP Standard</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span class="font-medium text-dark-700">Open Source Core</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span class="font-medium text-dark-700">SOC2 Ready</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mb-4">Audit Capabilities</h2>
+                <p class="text-lg text-dark-600 max-w-2xl mx-auto">Each audit runs as an isolated Apify Actor — deterministic, auditable, and MCP-compatible for agent workflows.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">BGP Health & Route Leaks</h3>
+                    <p class="text-dark-600 mb-4">Real-time BGP table analysis across 500+ peers. Detects hijacks, leaks, RPKI invalid routes, and path anomalies. Integrates with RIPE RIS, RouteViews, and local collectors.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.bgp</code>
+                </article>
+
+                <!-- Feature 2 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">Latency & Synthetic Monitoring</h3>
+                    <p class="text-dark-600 mb-4">ICMP/TCP/HTTP latency from 100+ global vantage points. Percentile distributions (p50/p95/p99), jitter analysis, and SLA breach detection. Compares against ThousandEyes, RIPE Atlas baselines.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.latency</code>
+                </article>
+
+                <!-- Feature 3 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">DNS Integrity & Hijack Detection</h3>
+                    <p class="text-dark-600 mb-4">Recursive resolution from multiple vantage points. Detects cache poisoning, NXDOMAIN hijacking, CNAME anomalies, and DNSSEC validation failures. Checks against known resolver pools.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.dns</code>
+                </article>
+
+                <!-- Feature 4 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">Traceroute Topology Mapping</h3>
+                    <p class="text-dark-600 mb-4">Paris traceroute with MPLS label inference. Builds hop-by-hop topology maps, detects asymmetric paths, middlebox interference, and ECMP hash collisions. Exports GraphML for visualization.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.traceroute</code>
+                </article>
+
+                <!-- Feature 5 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">Peering Health & Capacity</h3>
+                    <p class="text-dark-600 mb-4">IXP member list cross-reference, peeringDB sync, capacity utilization trends, and route server health. Alerts on new peers, de-peering events, and congestion indicators.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.peering</code>
+                </article>
+
+                <!-- Feature 6 -->
+                <article class="group p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-100 transition-colors">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark-900 mb-2">Compliance Reports (Anatel/IFT/CRC)</h3>
+                    <p class="text-dark-600 mb-4">Pre-built templates for LATAM regulator filings (Anatel Brazil, IFT Mexico, CRC Colombia, SUBTEL Chile, ENACOM Argentina). Auto-generates PDF/JSON with audit trails and evidence packages.</p>
+                    <code class="text-xs font-mono text-primary-600 bg-primary-50 px-2 py-1 rounded">mcp.isp.audit.compliance</code>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Live CLI Demo</h2>
+                <p class="text-lg text-dark-300 max-w-2xl mx-auto">Run a full network audit in one command. Output is deterministic JSON — ready for CI/CD, SIEM ingestion, or MCP agent consumption.</p>
+            </div>
+            <div class="bg-dark-950 rounded-xl border border-dark-700 overflow-hidden">
+                <div class="flex items-center gap-2 px-4 py-3 bg-dark-800 border-b border-dark-700">
+                    <div class="flex gap-1.5">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <span class="text-sm font-mono text-dark-400 ml-4">apify run pabloian92/mcp-isp-network-auditor</span>
+                </div>
+                <pre class="p-6 overflow-x-auto"><code class="font-mono text-sm text-dark-100 leading-relaxed" id="demo-output"><span class="text-green-400">$</span> apify run pabloian92/mcp-isp-network-auditor \
+  --input '{"target_asn": 28573, "audit_types": ["bgp", "latency", "dns", "traceroute", "peering"], "vantage_points": ["gru", "scl", "mia", "iad", "lhr", "nrt", "sin"], "output_format": "json"}' \
+  --wait
+
+<span class="text-dark-400">[INFO]</span> Starting Apify Actor: pabloian92/mcp-isp-network-auditor
+<span class="text-dark-400">[INFO]</span> Resolving target ASN 28573 (Claro Brasil)...
+<span class="text-dark-400">[INFO]</span> Spawning 7 vantage point workers...
+<span class="text-dark-400">[INFO]</span> [BGP] Querying RIPE RIS + RouteViews collectors (12 peers)
+<span class="text-dark-400">[INFO]</span> [LATENCY] Running ICMP/TCP from 7 locations (p50/p95/p99)
+<span class="text-dark-400">[INFO]</span> [DNS] Recursive resolution from 5 resolver pools
+<span class="text-dark-400">[INFO]</span> [TRACEROUTE] Paris traceroute with MPLS inference
+<span class="text-dark-400">[INFO]</span> [PEERING] Cross-referencing PeeringDB + IXP member lists
+<span class="text-green-400">[DONE]</span> Audit completed in 23.4s — 1 event consumed ($0.05)
+
+<span class="text-yellow-400">{</span>
+  <span class="text-cyan-400">"audit_id"</span>: <span class="text-orange-400">"audit_2026_001_abc123"</span>,
+  <span class="text-cyan-400">"target"</span>: { <span class="text-cyan-400">"asn"</span>: <span class="text-orange-400">28573</span>, <span class="text-cyan-400">"name"</span>: <span class="text-orange-400">"Claro Brasil"</span> },
+  <span class="text-cyan-400">"timestamp"</span>: <span class="text-orange-400">"2026-12-12T14:32:17Z"</span>,
+  <span class="text-cyan-400">"bgp"</span>: {
+    <span class="text-cyan-400">"prefixes_analyzed"</span>: <span class="text-orange-400">847</span>,
+    <span class="text-cyan-400">"rpki_valid"</span>: <span class="text-orange-400">823</span>,
+    <span class="text-cyan-400">"rpki_invalid"</span>: <span class="text-orange-400">12</span>,
+    <span class="text-cyan-400">"rpki_notfound"</span>: <span class="text-orange-400">12</span>,
+    <span class="text-cyan-400">"hijacks_detected"</span>: <span class="text-orange-400">0</span>,
+    <span class="text-cyan-400">"leaks_detected"</span>: <span class="text-orange-400">0</span>
+  },
+  <span class="text-cyan-400">"latency"</span>: {
+    <span class="text-cyan-400">"gru"</span>: { <span class="text-cyan-400">"p50"</span>: <span class="text-orange-400">2.1</span>, <span class="text-cyan-400">"p95"</span>: <span class="text-orange-400">4.8</span>, <span class="text-cyan-400">"p99"</span>: <span class="text-orange-400">12.3</span> },
+    <span class="text-cyan-400">"scl"</span>: { <span class="text-cyan-400">"p50"</span>: <span class="text-orange-400">45.2</span>, <span class="text-cyan-400">"p95"</span>: <span class="text-orange-400">67.1</span>, <span class="text-cyan-400">"p99"</span>: <span class="text-orange-400">89.4</span> },
+    <span class="text-cyan-400">"iad"</span>: { <span class="text-cyan-400">"p50"</span>: <span class="text-orange-400">118.7</span>, <span class="text-cyan-400">"p95"</span>: <span class="text-orange-400">142.3</span>, <span class="text-cyan-400">"p99"</span>: <span class="text-orange-400">165.9</span> }
+  },
+  <span class="text-cyan-400">"dns"</span>: {
+    <span class="text-cyan-400">"resolvers_tested"</span>: <span class="text-orange-400">5</span>,
+    <span class="text-cyan-400">"anomalies"</span>: <span class="text-orange-400">0</span>,
+    <span class="text-cyan-400">"dnssec_valid"</span>: <span class="text-orange-400">true</span>
+  },
+  <span class="text-cyan-400">"traceroute"</span>: {
+    <span class="text-cyan-400">"hops_mapped"</span>: <span class="text-orange-400">142</span>,
+    <span class="text-cyan-400">"asymmetric_paths"</span>: <span class="text-orange-400">3</span>,
+    <span class="text-cyan-400">"mpls_labels_inferred"</span>: <span class="text-orange-400">28</span>
+  },
+  <span class="text-cyan-400">"peering"</span>: {
+    <span class="text-cyan-400">"ixp_presence"</span>: <span class="text-orange-400">["PTT-SP", "PTT-RJ", "PTT-BR", "NAP-Brasil"]</span>,
+    <span class="text-cyan-400">"peers_active"</span>: <span class="text-orange-400">247</span>,
+    <span class="text-cyan-400">"capacity_utilization_pct"</span>: <span class="text-orange-400">67</span>
+  }
+<span class="text-yellow-400">}</span></code></pre>
+            </div>
+            <div class="mt-6 text-center">
+                <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 text-base font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                    Run Your First Audit Free
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section id="pain-points" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mb-4">Problems We Solve</h2>
+                <p class="text-lg text-dark-600 max-w-2xl mx-auto">If you recognize these, you're spending engineering time on toil that should be automated.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">Manual Looking Glass Queries</h3>
+                        <p class="text-dark-600">Engineers paste ASNs into web UIs, copy-paste output to tickets. No audit trail, no versioning, no CI/CD integration.</p>
+                    </div>
+                </article>
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">Compliance Reporting Toil</h3>
+                        <p class="text-dark-600">Anatel/IFT/CRC filings take weeks of manual data collection. Evidence packages assembled in Word docs. Zero reproducibility.</p>
+                    </div>
+                </article>
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">Blind Spots in Multi-Cloud</h3>
+                        <p class="text-dark-600">AWS Transit Gateway, Azure Virtual WAN, GCP Network Connectivity Center — each has different observability. No unified view.</p>
+                    </div>
+                </article>
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">Incident Response Delays</h3>
+                        <p class="text-dark-600">"Is it our network or theirs?" takes hours to answer. No programmatic baseline to compare against. War rooms run on screenshots.</p>
+                    </div>
+                </article>
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">Vendor Lock-in Costs</h3>
+                        <p class="text-dark-600">ThousandEyes, Kentik, Catchpoint — $50k+/year contracts. Proprietary APIs. Data export is an afterthought.</p>
+                    </div>
+                </article>
+                <article class="flex gap-4 p-6 bg-white border border-dark-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300">
+                    <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-dark-900 mb-1">No MCP/Agent Integration</h3>
+                        <p class="text-dark-600">Modern AI agents can't consume network telemetry. No standard protocol. You build custom glue for every workflow.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mb-4">Simple, Usage-Based Pricing</h2>
+                <p class="text-lg text-dark-600 max-w-2xl mx-auto">No seats, no contracts, no minimums. Pay only for audits you run. Apify handles billing, infra, and scaling.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Free Tier -->
+                <article class="p-6 bg-white border border-dark-200 rounded-xl">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-dark-900">Free Tier</h3>
+                        <p class="text-dark-500 mt-1">For evaluation &amp; CI testing</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-dark-900">$0</span>
+                        <span class="text-dark-500">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>50 audit events/month included</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>All audit types (BGP, latency, DNS, traceroute, peering)</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>MCP protocol access</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>JSON + PDF output</li>
+                    </ul>
+                    <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 border border-primary-200 rounded-lg hover:bg-primary-100 transition-colors text-center block">Start Free</a>
+                </article>
+
+                <!-- Pay-Per-Event (Featured) -->
+                <article class="p-6 bg-white border-2 border-primary-500 rounded-xl relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary-600 text-white text-sm font-medium rounded-full">Most Popular</div>
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-dark-900">Pay-Per-Event</h3>
+                        <p class="text-dark-500 mt-1">For production workloads</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-dark-900">$0.05</span>
+                        <span class="text-dark-500">/audit event</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Unlimited audit events</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>All audit types + compliance templates</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>MCP + REST API + Webhooks</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>GraphML topology export</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Priority queue (sub-30s start)</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>SLA: 99.9% uptime</li>
+                    </ul>
+                    <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors text-center block">Enable Pay-Per-Event</a>
+                </article>
+
+                <!-- Enterprise -->
+                <article class="p-6 bg-white border border-dark-200 rounded-xl">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-dark-900">Enterprise</h3>
+                        <p class="text-dark-500 mt-1">For regulated &amp; high-volume</p>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-dark-900">Custom</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Volume discounts (&gt;10k events/mo)</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Dedicated Apify workers (VPC)</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>SOC2 Type II + ISO27001</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Custom compliance templates</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Private Looking Glass deployment</li>
+                        <li class="flex items-center gap-2 text-dark-600"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Dedicated support channel</li>
+                    </ul>
+                    <a href="mailto:pabloianlaurino@gmail.com" class="w-full px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 border border-primary-200 rounded-lg hover:bg-primary-100 transition-colors text-center block">Contact Sales</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-dark-900 mb-6">Ready to Automate Your Network Audits?</h2>
+            <p class="text-lg text-dark-600 mb-8">Your first 50 audit events are free. No credit card. Runs in your Apify account in under 2 minutes.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3 text-base font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors shadow-lg shadow-primary-600/25">
+                    Start Free Audit →
+                </a>
+                <a href="https://github.com/PabloIan92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3 text-base font-medium text-dark-700 bg-white border border-dark-300 rounded-lg hover:bg-dark-50 transition-colors">
+                    View Source on GitHub
+                </a>
+            </div>
+            <p class="mt-6 text-sm text-dark-500">By continuing, you agree to Apify's <a href="https://apify.com/terms" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary-600">Terms of Service</a> and <a href="https://apify.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-primary-600">Privacy Policy</a>.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 bg-dark-900 text-dark-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                        <span class="font-mono text-xl font-bold text-white">MCP Auditor</span>
+                    </div>
+                    <p class="text-sm text-dark-400 leading-relaxed">Programmatic network infrastructure auditing for ISPs, cloud networks, and platform engineers. Built on Apify. Compatible with MCP.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="text-dark-400 hover:text-primary-400 transition-colors">Capabilities</a></li>
+                        <li><a href="#demo" class="text-dark-400 hover:text-primary-400 transition-colors">Live Demo</a></li>
+                        <li><a href="#pricing" class="text-dark-400 hover:text-primary-400 transition-colors">Pricing</a></li>
+                        <li><a href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">Apify Store</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/PabloIan92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">GitHub Repository</a></li>
+                        <li><a href="https://docs.apify.com" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">Apify Docs</a></li>
+                        <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">MCP Specification</a></li>
+                        <li><a href="https://github.com/PabloIan92/mcp-isp-network-auditor/issues" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">Issue Tracker</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://pablian.gumroad.com" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">Gumroad</a></li>
+                        <li><a href="https://linkedin.com/in/pabloianlaurino" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">LinkedIn</a></li>
+                        <li><a href="https://twitter.com/pab_lau" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors">Twitter/X</a></li>
+                        <li><a href="mailto:pabloianlaurino@gmail.com" class="text-dark-400 hover:text-primary-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-dark-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-dark-500">© 2026 Pablo Ian Laurino. Built with Apify Actors &amp; MCP Protocol.</p>
+                <div class="flex items-center gap-6">
+                    <a href="https://github.com/PabloIan92" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors" aria-label="GitHub">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/pabloianlaurino" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors" aria-label="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://twitter.com/pab_lau" target="_blank" rel="noopener noreferrer" class="text-dark-400 hover:text-primary-400 transition-colors" aria-label="Twitter">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

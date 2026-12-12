@@ -1,0 +1,166 @@
+/**
+ * Apify MCP ISP Network Auditor - Landing Page Styles
+ * Minimal custom CSS - Tailwind CDN handles 95% of styling
+ * This file only contains custom animations and edge-case overrides
+ */
+
+/* Custom scrollbar for code blocks */
+.code-block::-webkit-scrollbar {
+    height: 8px;
+}
+.code-block::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 4px;
+}
+.code-block::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+.code-block::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Syntax highlighting enhancements for demo output */
+#demo-output .text-green-400 { color: #4ade80; }
+#demo-output .text-dark-400 { color: #94a3b8; }
+#demo-output .text-yellow-400 { color: #facc15; }
+#demo-output .text-cyan-400 { color: #22d3ee; }
+#demo-output .text-orange-400 { color: #fb923c; }
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+    outline: 2px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    nav, footer, #demo, .cta-section {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .feature-card, .pain-card, .pricing-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+}
+
+/* Custom selection color */
+::selection {
+    background-color: #0ea5e9;
+    color: white;
+}
+::-moz-selection {
+    background-color: #0ea5e9;
+    color: white;
+}
+
+/* Line clamp utility for long text */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Hero gradient text fallback */
+.gradient-text {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Card hover lift effect */
+.card-hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Pulse animation for live indicator */
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+.animate-pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    background: #0ea5e9;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Code copy button (future enhancement) */
+.code-block {
+    position: relative;
+}
+.code-block .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    padding: 0.25rem 0.5rem;
+    background: #334155;
+    color: #e2e8f0;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.code-block:hover .copy-btn {
+    opacity: 1;
+}
+.code-block .copy-btn:hover {
+    background: #475569;
+}
+
+/* Tablet-specific adjustments */
+@media (max-width: 768px) {
+    .demo-output {
+        font-size: 0.75rem !important;
+        line-height: 1.5 !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #0066cc;
+    }
+    .bg-primary-600 { background-color: #0066cc !important; }
+    .text-primary-600 { color: #0066cc !important; }
+    .border-primary-500 { border-color: #0066cc !important; }
+}
+
+/* Dark mode refinements (if user forces dark) */
+@media (prefers-color-scheme: dark) {
+    .bg-dark-50 { background-color: #0f172a !important; }
+    .text-dark-900 { color: #f8fafc !important; }
+    .text-dark-600 { color: #94a3b8 !important; }
+}
